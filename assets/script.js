@@ -2,6 +2,12 @@ const menu = document.querySelector('.menu');
 const navigation = document.querySelector('#nav');
 
 if (menu && navigation) {
+  const closeMenu = () => {
+    menu.setAttribute('aria-expanded', 'false');
+    navigation.classList.remove('open');
+    document.body.classList.remove('locked');
+  };
+
   menu.addEventListener('click', () => {
     const isOpen = menu.getAttribute('aria-expanded') === 'true';
     menu.setAttribute('aria-expanded', String(!isOpen));
@@ -11,10 +17,19 @@ if (menu && navigation) {
 
   navigation.addEventListener('click', event => {
     if (event.target.closest('a')) {
-      menu.setAttribute('aria-expanded', 'false');
-      navigation.classList.remove('open');
-      document.body.classList.remove('locked');
+      closeMenu();
     }
+  });
+
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && navigation.classList.contains('open')) {
+      closeMenu();
+      menu.focus();
+    }
+  });
+
+  window.addEventListener('resize', () => {
+    if (window.innerWidth > 1088) closeMenu();
   });
 }
 
@@ -27,7 +42,10 @@ if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-mot
       }
     });
   }, { threshold: 0.1 });
-  document.querySelectorAll('section, .service, .values article').forEach(element => observer.observe(element));
+  document.querySelectorAll('section, .service, .values article').forEach(element => {
+    element.classList.add('reveal-target');
+    observer.observe(element);
+  });
 } else {
   document.querySelectorAll('section, .service, .values article').forEach(element => element.classList.add('visible'));
 }
