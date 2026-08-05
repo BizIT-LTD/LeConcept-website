@@ -42,7 +42,7 @@ Upload the root `index.html`, all six page folders, `.nojekyll`, and the complet
 
 ## Typography
 
-Space Grotesk and Source Sans 3 are self-hosted from `assets/fonts/`. Both are licensed under the SIL Open Font License 1.1; the license texts are included alongside the font files.
+Newsreader and Public Sans are self-hosted from `assets/fonts/`. Both are licensed under the SIL Open Font License 1.1; the license texts are included alongside the font files.
 
 ## Contact
 
